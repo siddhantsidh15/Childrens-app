@@ -1,20 +1,41 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import "react-native-reanimated";
+import "./global.css";
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { ThemeProvider } from "./src/context/ThemeContext";
+import HomeScreen from "./src/screens/HomeScreen";
+import LevelsScreen from "./src/screens/LevelsScreen";
+import ScoreboardScreen from "./src/screens/ScoreboardScreen";
+import ProfileScreen from "./src/screens/ProfileScreen";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-export default function App() {
+const Stack = createNativeStackNavigator();
+
+function AppNavigator() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Stack.Navigator>
+      <Stack.Screen 
+        name="Home" 
+        component={HomeScreen}  
+        options={{ headerShown: false }} />
+      <Stack.Screen name="Levels" component={LevelsScreen} />
+      <Stack.Screen name="Scoreboard" component={ScoreboardScreen} />
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+    </Stack.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <SafeAreaProvider>
+    <ThemeProvider>
+      <SafeAreaView style={{flex: 1}}>
+        <NavigationContainer>
+          <AppNavigator />
+        </NavigationContainer>
+      </SafeAreaView>
+    </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
