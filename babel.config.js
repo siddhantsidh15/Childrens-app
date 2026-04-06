@@ -13,6 +13,7 @@ module.exports = function (api) {
             "@context": "./src/context",
             "@types": "./src/types",
             "@assets": "./assets",
+            "@utils": "./src/utils",
           },
         },
       ],

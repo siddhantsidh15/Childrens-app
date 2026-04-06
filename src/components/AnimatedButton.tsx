@@ -8,14 +8,14 @@ import {
   ImageBackground,
 } from "react-native";
 
-
-type ThemeKey = "LEVELS" | "SCOREBOARD" | "PROFILE";
+type ThemeKey = "LEVELS" | "SCOREBOARD" | "PROFILE" | "BACK";
 
 const THEME_COLORS = {
   LEVELS: "#5DB6E8", // Blue
   SCOREBOARD: "#9ADE62", // Green
   PROFILE: "#F786AA", // Pink
   Default: "#A29BFE", // Soft Purple (Fallback)
+  BACK: "#A29BFE", // Soft Purple (Fallback)
 };
 
 const AnimatedButton = ({
@@ -28,6 +28,7 @@ const AnimatedButton = ({
   useFor?: ThemeKey;
   onPress: () => void;
   children?: ReactNode;
+  color? : string
 }) => {
   const animatedValue = useRef(new Animated.Value(0)).current;
 
@@ -77,10 +78,10 @@ const AnimatedButton = ({
       <Animated.View style={[styles.container, animatedStyle]}>
         <View style={[styles.shadow, { backgroundColor: shadowColor }]} />
         <View style={[styles.button, { backgroundColor: mainColor }]}>
-        <View style={styles.innerHighlight}>
-          {children && <View style={styles.iconContainer}>{children}</View>}
-          <Text style={styles.text}>{title}</Text>
-        </View>
+          <View style={styles.innerHighlight}>
+            {children && <View style={styles.iconContainer}>{children}</View>}
+            <Text style={styles.text}>{title}</Text>
+          </View>
         </View>
       </Animated.View>
     </TouchableWithoutFeedback>
@@ -113,8 +114,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 2,
-    borderColor: '#2D3436', // The dark "Outline"
-    padding: 4, 
+    borderColor: "#2D3436", // The dark "Outline"
+    padding: 4,
   },
   shadow: {
     position: "absolute",
@@ -133,13 +134,13 @@ const styles = StyleSheet.create({
   },
   innerHighlight: {
     flex: 1,
-    borderRadius: 18, 
-    backgroundColor: 'rgba(255, 255, 255, 0.2)', // Soft inner glow
-    justifyContent: 'center',
+    borderRadius: 18,
+    backgroundColor: "rgba(255, 255, 255, 0.2)", // Soft inner glow
+    justifyContent: "center",
     paddingHorizontal: 15,
-    width: '100%',
-    alignItems: 'center'
-    },
+    width: "100%",
+    alignItems: "center",
+  },
   iconContainer: { marginRight: 15 }, // Space between dino and text
 });
 

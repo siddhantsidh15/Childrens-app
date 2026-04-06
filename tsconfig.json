@@ -9,7 +9,8 @@
       "@screens/*": ["src/screens/*"],
       "@context/*": ["src/context/*"],
       "@types/*": ["src/types/*"],
-      "@assets/*": ["assets/*"]
+      "@assets/*": ["assets/*"],
+      "@utils/*": ["src/utils/*"]
     }
   }
 }
