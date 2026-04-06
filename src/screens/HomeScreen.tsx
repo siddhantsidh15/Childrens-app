@@ -12,35 +12,39 @@ import levels_map from "@assets/images/homeScreen/levels_map.png";
 import bg_home from "@assets/images/homeScreen/bg_home.png";
 import { FloatingEmitterSvg } from "@components/animations/FloatingSvg";
 import BalloonSVG from "@components/animations/Balloons";
+import AssetLoader from "@components/AssetLoader";
 // import { FloatingEmitterImage } from "@components/animations/FloatingImages";
 // import baloon from "@assets/images/common/baloon.png";
 
 const HomeScreen: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
-  // const {showLoader, hideLoader} = useLoader()
+  const {showLoader, hideLoader} = useLoader()
 
   useEffect(() => {
-    // showLoader('.....Heyy')
+    showLoader('.....Heyy')
     setTimeout(() => {
-      // hideLoader();
+      hideLoader();
     }, 3000);
-  }, [])
+  }, []);
 
   const memoIzedAnimation = useMemo(() => {
-    return <FloatingEmitterSvg
-      Element={BalloonSVG}
-      count={10}
-      isRandomColor={true}
-      loop={true}
-      speedRange={[7000, 10000]}
-      fromTop={true}
-    />;
+    return (
+      <FloatingEmitterSvg
+        Element={BalloonSVG}
+        count={10}
+        isRandomColor={true}
+        loop={true}
+        speedRange={[7000, 10000]}
+        fromTop={true}
+      />
+    );
   }, []);
 
   return (
-    <BackgroundWrapper backgroundImage={bg_home}>
-      {memoIzedAnimation}
-      {/* <Text
+    <AssetLoader assets={[levels_dino, levels_map, bg_home]}>
+      <BackgroundWrapper backgroundImage={bg_home}>
+        {memoIzedAnimation}
+        {/* <Text
         className={`text-xl mb-4 ${theme === "dark" ? "text-white" : "text-black"}`}
       >
         Current Theme: {theme}
@@ -51,7 +55,7 @@ const HomeScreen: React.FC = () => {
       >
         <Text className="text-white">Toggle Theme</Text>
       </TouchableOpacity> */}
-      {/* <FloatingEmitterImage
+        {/* <FloatingEmitterImage
         images={[baloon]}
         count={50}
         minWidth={100}
@@ -59,52 +63,53 @@ const HomeScreen: React.FC = () => {
         isRandomColor={true} 
         rotateImg={true}
         /> */}
-      <View
-        style={{ height: "100%", justifyContent: "center", gap: 10 }}
-        className={`${theme === "dark" ? "" : ""}`}
+        <View
+          style={{ height: "100%", justifyContent: "center", gap: 10 }}
+          className={`${theme === "dark" ? "" : ""}`}
         >
-        <AnimatedButton
-          title="Go to Levels"
-          useFor="LEVELS"
-          onPress={() => navigate("LevelMap")}
-        >
-          <View style={{ width: 60, height: 50, position: "absolute" }}>
-            <Image
-              source={levels_dino}
-              style={{
-                width: 100,
-                height: 100,
-                position: "absolute",
-                left: "130%",
-                top: -60,
-                transform: "scale(1.6)",
-              }}
-            />
-            <Image
-              source={levels_map}
-              style={{
-                width: 100,
-                height: 100,
-                position: "absolute",
-                right: "220%",
-                top: -40,
-              }}
-            />
-          </View>
-        </AnimatedButton>
+          <AnimatedButton
+            title="Go to Levels"
+            useFor="LEVELS"
+            onPress={() => navigate("LevelMap")}
+          >
+            <View style={{ width: 60, height: 50, position: "absolute" }}>
+              <Image
+                source={levels_dino}
+                style={{
+                  width: 100,
+                  height: 100,
+                  position: "absolute",
+                  left: "130%",
+                  top: -60,
+                  transform: "scale(1.6)",
+                }}
+              />
+              <Image
+                source={levels_map}
+                style={{
+                  width: 100,
+                  height: 100,
+                  position: "absolute",
+                  right: "220%",
+                  top: -40,
+                }}
+              />
+            </View>
+          </AnimatedButton>
 
-        <AnimatedButton
-          title="Go to Scoreboard"
-          useFor="SCOREBOARD"
-          onPress={() => navigate("Scoreboard")}
-        />
-        <AnimatedButton
-          title="PROFILE"
-          useFor="PROFILE"
-          onPress={() => navigate("Profile")}
-        />
-      </View>
-    </BackgroundWrapper>
+          <AnimatedButton
+            title="Go to Scoreboard"
+            useFor="SCOREBOARD"
+            onPress={() => navigate("Scoreboard")}
+          />
+          <AnimatedButton
+            title="PROFILE"
+            useFor="PROFILE"
+            onPress={() => navigate("Profile")}
+          />
+        </View>
+      </BackgroundWrapper>
+    </AssetLoader>
   );
 };
 

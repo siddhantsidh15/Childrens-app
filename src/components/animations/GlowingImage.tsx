@@ -13,7 +13,7 @@ interface GlowingImageProps {
 }
 const GlowingImage = ({
   source,
-  glowColor = "#292b12ff",
+  glowColor = "#e6fa04ff",
 }: GlowingImageProps) => {
   const glowAnim = useRef(new Animated.Value(0.8)).current;
 
@@ -40,7 +40,6 @@ const GlowingImage = ({
       {/* THE GLOW LAYER */}
       <Animated.Image
         source={source}
-        blurRadius={10}
         style={[
           styles.imageBase,
           {
