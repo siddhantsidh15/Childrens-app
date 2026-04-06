@@ -16,6 +16,7 @@ const { width, height } = Dimensions.get("window");
 import igloo from "@assets/images/common/igloo.png";
 import level_stone from "@assets/images/common/level_stone.png";
 import lock from "@assets/images/common/lock_2.png";
+import back from "@assets/images/common/back.png";
 import igloo_locked from "@assets/images/common/igloo_locked.png";
 import snowman_hat from "@assets/images/common/snowman_hat.png";
 import snow_bg from "@assets/images/levels/snowy.png";
@@ -27,6 +28,7 @@ import { useLoader } from "@context/LoadingContext";
 import { defaultProgress, getProgress, Progress } from "@utils/progressStorage";
 import GlowingImage from "@components/animations/GlowingImage";
 import AssetLoader from "@components/AssetLoader";
+import BackButton from "@components/BackButton";
 
 // --- CONFIGURATION ---
 const LEVEL_COUNT = 45;
@@ -237,7 +239,7 @@ export const LevelMap = () => {
   };
 
   return (
-    <AssetLoader assets={[snow_bg, igloo, snowman_hat, snowMan, igloo_locked, lock, snowman, level_stone ]}>
+    <AssetLoader assets={[snow_bg, igloo, snowman_hat, snowMan, igloo_locked, lock, snowman, level_stone, back ]}>
       <BackgroundWrapper backgroundImage={snow_bg}>
         {memoizedSnowflakes}
         <ScrollView
@@ -294,11 +296,7 @@ export const LevelMap = () => {
                 />
               </Svg>
             </View>
-            <AnimatedButton
-              title="Go to Home"
-              useFor="BACK"
-              onPress={() => reset("Home")}
-            />
+            {<BackButton onPress={() => reset("Home")} bgSource={back}/>}
             {/* Milestones Layer */}
             {renderDecorations()}
             {levels.map((level) => {
