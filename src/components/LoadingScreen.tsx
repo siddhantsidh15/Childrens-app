@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { View, Text, ActivityIndicator, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import BackgroundWrapper from "./BackgroundWrapper";
 import loading_screen from "@assets/images/common/loading_screen.png";
 import { FloatingEmitterSvg } from "./animations/FloatingSvg";

@@ -17,7 +17,7 @@ interface LoadingProps {
 }
 
 const LoaderProgressBar: React.FC<LoadingProps> = ({ style }) => {
-  const [progress, setProgress] = useState(0)
+  const [progress, setProgress] = useState(25)
   const animatedProgress = useSharedValue(0);
   const textOpacity = useSharedValue(1);
 
@@ -32,7 +32,7 @@ const increaseProgress = () => {
       const nextValue = prevProgress + increment;
       
       // 3. Cap it at 90 so it doesn't overshot before the app is actually "ready"
-      return nextValue > 90 ? 90 : nextValue;
+      return nextValue > 90 ? 85 + Math.random() * 10: nextValue;
     });
   }, Math.random() * 50 + 20);
 };

@@ -33,7 +33,7 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({
   const [progress, setProgressState] = useState<Progress>({
     playerName: "Player",
     playerHighScore: 0,
-    levels: new Map([["Animals", 1]]),
+    levels: new Map([["Animals", 0]]),
   });
 
   const loadProgress = async () => {

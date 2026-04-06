@@ -14,7 +14,12 @@ import { navigate, reset } from "@utils/navigation";
 
 const { width, height } = Dimensions.get("window");
 import igloo from "@assets/images/common/igloo.png";
+import level_stone from "@assets/images/common/level_stone.png";
+import lock from "@assets/images/common/lock_2.png";
+import igloo_locked from "@assets/images/common/igloo_locked.png";
 import snowman_hat from "@assets/images/common/snowman_hat.png";
+import snow_bg from "@assets/images/levels/snowy.png";
+import snowman from "@assets/images/common/snowman.png";
 import AnimatedButton from "@components/AnimatedButton";
 import { FloatingEmitterSvg } from "@components/animations/FloatingSvg";
 import SnowflakeIcon from "@components/animations/Snowflake";
@@ -117,10 +122,85 @@ export const LevelMap = () => {
     return assets;
   }, []);
 
-  const glowingImage = useMemo(() => {
+  const snowMan = useMemo(() => {
     return (
       <>
-        <GlowingImage source={snowman_hat} />
+        <GlowingImage
+        glowColor="#FFD700"
+          source={snowman_hat}
+          imgStyle={{
+            width: 100,
+            height: 100,
+            position: "absolute",
+            transform: "scale(2.6)",
+          }}
+        />
+        <Image
+          source={snowman_hat}
+          style={{
+            width: 100,
+            height: 100,
+            position: "absolute",
+            transform: "scale(1.4)",
+          }}
+        />
+      </>
+    );
+  }, []);
+
+  const snowManCurrentLevel = useMemo(() => {
+    return (
+      <>
+        <GlowingImage
+          glowColor="#23b9ffff"
+          source={snowman_hat}
+          imgStyle={{
+            width: 100,
+            height: 100,
+            position: "absolute",
+            transform: "scale(3.8)",
+          }}
+        />
+        <Image
+          source={snowman_hat}
+          style={{
+            width: 100,
+            height: 100,
+            position: "absolute",
+            transform: "scale(2)",
+          }}
+        />
+      </>
+    );
+  }, []);
+  const iglooImg = useMemo(() => {
+    return (
+      <>
+        <Image
+          source={igloo}
+          resizeMode="contain"
+          style={{
+            width: 100,
+            height: 100,
+            position: "absolute",
+            overflow: "visible",
+            transform: "scale(2.3)",
+            left: 40,
+          }}
+        />
+        <Image
+          source={lock}
+          resizeMode="contain"
+          style={{
+            width: 100,
+            height: 100,
+            position: "absolute",
+            overflow: "visible",
+            transform: "scale(1.7) rotate(-20deg)",
+            left: 90,
+            top: -10
+          }}
+        />
       </>
     );
   }, []);
@@ -138,8 +218,8 @@ export const LevelMap = () => {
         }}
       >
         <Image
-          source={asset.type === "igloo" ? igloo : snowman_hat}
-          style={{ width: 80, height: 80, opacity: 0.85 }}
+          source={asset.type === "igloo" ? level_stone : snowman}
+          style={{ zIndex:999, width: 80, height: 80, opacity: 0.85, transform: `rotate(${asset.type === "igloo" ? '0deg' : `${Math.random()*10}deg`})` }}
           resizeMode="contain"
         />
       </View>
@@ -157,8 +237,8 @@ export const LevelMap = () => {
   };
 
   return (
-    <AssetLoader assets={[igloo, snowman_hat, glowingImage]}>
-      <BackgroundWrapper>
+    <AssetLoader assets={[snow_bg, igloo, snowman_hat, snowMan, igloo_locked, lock, snowman, level_stone ]}>
+      <BackgroundWrapper backgroundImage={snow_bg}>
         {memoizedSnowflakes}
         <ScrollView
           style={styles.outerContainer}
@@ -232,9 +312,11 @@ export const LevelMap = () => {
               return (
                 <TouchableOpacity
                   key={level}
-                  activeOpacity={1}
                   style={[styles.levelNode, { left: x - 30, top: y - 30 }]}
                   onPress={() => {
+                    if(level - 1 > (progress?.levels.get("DEFAULT") ?? 0)){
+                      return
+                    }
                     navigate("Levels", { levelNumber: level });
                     console.log(`Level ${level} pressed`);
                   }}
@@ -242,31 +324,14 @@ export const LevelMap = () => {
                   <View style={styles.stone}>
                     {level - 1 <= (progress?.levels.get("DEFAULT") ?? 0) ? (
                       <React.Fragment>
-                        {level - 1 === (progress?.levels.get("DEFAULT") ?? 0) &&
-                          glowingImage}
-                        <Image
-                          source={snowman_hat}
-                          style={{
-                            width: 100,
-                            height: 100,
-                            position: "absolute",
-                            transform: "scale(1.8)",
-                          }}
-                        />
-                        <Text style={styles.levelText}>{level}</Text>
+                        {level <= (progress?.levels.get("DEFAULT") ?? 0)  ? snowMan : snowManCurrentLevel}
+                        <Text style={[styles.levelText, level === (progress?.levels.get("DEFAULT") ?? 0) + 1 ? {top: 68, fontSize : 28} : {}]}>{level}</Text>
                       </React.Fragment>
                     ) : (
-                      <Image
-                        source={igloo}
-                        resizeMode="contain"
-                        style={{
-                          width: 100,
-                          height: 100,
-                          position: "absolute",
-                          overflow: "visible",
-                          transform: "scale(1.8)",
-                        }}
-                      />
+                      <React.Fragment>
+                        {iglooImg}
+                        <Text style={styles.lockedLevelText}>{level}</Text>
+                      </React.Fragment>
                     )}
                   </View>
                 </TouchableOpacity>
@@ -293,21 +358,36 @@ const styles = StyleSheet.create({
     height: 60, // Match your image height
     zIndex: 10,
     marginTop: -20,
-    marginLeft: -20,
+    marginLeft: -20
   },
   stone: {
     width: "100%",
     height: "100%",
     alignItems: "center",
     justifyContent: "center",
-    overflow: "visible",
+    overflow: "visible"
   },
   levelText: {
-    color: "black",
+    color: "#1A1A1A",
     fontWeight: "900",
-    fontSize: 28,
+    fontSize: 24,
     fontFamily: "System",
     position: "absolute",
-    top: 60,
+    top: 53,
+    textShadowColor: "#9a9a9aff", // Darker version of the text color
+    textShadowRadius: 10, // Sharp shadow for 3D eff
+  },
+  lockedLevelText: {
+    color: "#383838ff", // Slightly off-white for a premium look
+    fontWeight: "900",
+    fontSize: 42, // Slightly larger
+    fontFamily: "System",
+    position: "absolute",
+    top: 10,
+    left: 60,
+    opacity: 0.4,
+    // High contrast "Pop" effect
+    textShadowColor: "#9a9a9aff",
+    textShadowRadius: 10,
   },
 });
