@@ -3,7 +3,7 @@ import { createNavigationContainerRef } from "@react-navigation/native";
 // 1. Define your screens and their expected params
 export type RootStackParamList = {
   Home: undefined;
-  Levels: { levelNumber: number } | undefined;
+  Levels: { levelNumber: number, levelName?: string } | undefined;
   LevelMap: { theme?: string } | undefined;
   Profile: { userId: string };
   Scoreboard: undefined;

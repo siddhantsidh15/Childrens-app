@@ -21,7 +21,6 @@ import igloo_locked from "@assets/images/common/igloo_locked.png";
 import snowman_hat from "@assets/images/common/snowman_hat.png";
 import snow_bg from "@assets/images/levels/snowy.png";
 import snowman from "@assets/images/common/snowman.png";
-import AnimatedButton from "@components/AnimatedButton";
 import { FloatingEmitterSvg } from "@components/animations/FloatingSvg";
 import SnowflakeIcon from "@components/animations/Snowflake";
 import { useLoader } from "@context/LoadingContext";
