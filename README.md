@@ -156,3 +156,12 @@ const best = await getBestScoreForLevel(1);
 - Create leaderboard system
 - Add difficulty settings
 - Implement achievements/badges
+
+
+<img width="631" height="1026" alt="Screenshot 2026-05-05 at 12 44 45 PM" src="https://github.com/user-attachments/assets/4171c32a-a160-40e7-9125-e93b4f08ce6d" />
+<img width="631" height="1026" alt="Screenshot 2026-05-05 at 12 43 39 PM" src="https://github.com/user-attachments/assets/bd36228b-374e-41ab-9720-14b62ff543ea" />
+<img width="642" height="854" alt="Screenshot 2026-05-05 at 12 51 37 PM" src="https://github.com/user-attachments/assets/9f3260fd-957f-47f9-a951-417b08afe2b9" />
+
+
+
+
