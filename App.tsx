@@ -23,11 +23,11 @@ const Stack = createNativeStackNavigator();
 function AppNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Levels" component={LevelsScreen} />
       <Stack.Screen name="Home" component={HomeScreen} />
       <Stack.Screen name="LevelMap" component={LevelMap} />
       <Stack.Screen name="Scoreboard" component={ScoreboardScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="Levels" component={LevelsScreen} />
     </Stack.Navigator>
   );
 }
